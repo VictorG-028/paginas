@@ -3,69 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estúdio Capivara de Bolso</title>
-  <meta name="description" content="Página do Estúdio Capivara de Bolso, um pequeno estúdio de apps para Android.">
+  <title>Órbita Apps</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      overflow: hidden;
       font-family: system-ui, sans-serif;
-      line-height: 1.6;
-      background: #fbf6ec;
-      color: #2f2a24;
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 3rem 1.25rem;
+      color: #fff;
+      background: radial-gradient(circle at 50% 40%, #2b2166 0%, #120f2e 55%, #07060f 100%);
+      text-align: center;
     }
-    header { text-align: center; margin-bottom: 2.5rem; }
-    header svg { width: 140px; height: 140px; }
-    h1 { font-size: 2rem; line-height: 1.2; margin: 1rem 0 0.5rem; }
-    h2 { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
-    ul { list-style: none; }
-    li {
-      background: #fff;
-      border: 1px solid #e8dcc6;
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
-      margin-bottom: 0.75rem;
-    }
-    footer { text-align: center; margin-top: 3rem; font-size: 0.9rem; color: #7a6f60; }
+    svg { width: min(88vw, 62vh, 460px); height: auto; }
+    .giro { transform-origin: 200px 200px; animation: giro linear infinite; }
+    .a { animation-duration: 14s; }
+    .b { animation-duration: 24s; animation-direction: reverse; }
+    .c { animation-duration: 40s; }
+    @keyframes giro { to { transform: rotate(360deg); } }
+    h1 { font-size: clamp(2rem, 9vw, 3.2rem); letter-spacing: 0.3em; margin-right: -0.3em; font-weight: 300; }
+    p { margin-top: 0.4rem; opacity: 0.6; letter-spacing: 0.2em; font-size: 0.85rem; text-transform: uppercase; }
+    @media (prefers-reduced-motion: reduce) { .giro { animation: none; } }
   </style>
 </head>
 <body>
-  <header>
-    <svg viewBox="0 0 120 120" role="img" aria-label="Capivara dentro de um bolso">
-      <ellipse cx="38" cy="28" rx="8" ry="11" fill="#8a5a36"/>
-      <ellipse cx="82" cy="28" rx="8" ry="11" fill="#8a5a36"/>
-      <rect x="30" y="26" width="60" height="62" rx="28" fill="#a8734a"/>
-      <circle cx="46" cy="47" r="4" fill="#2f2a24"/>
-      <circle cx="74" cy="47" r="4" fill="#2f2a24"/>
-      <rect x="42" y="56" width="36" height="22" rx="11" fill="#8a5a36"/>
-      <circle cx="52" cy="64" r="2.5" fill="#2f2a24"/>
-      <circle cx="68" cy="64" r="2.5" fill="#2f2a24"/>
-      <path d="M18 72 H102 V92 Q102 112 60 116 Q18 112 18 92 Z" fill="#3f6f8f"/>
-      <path d="M24 79 H96" stroke="#f2d479" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
-    </svg>
-    <h1>Estúdio Capivara de Bolso</h1>
-    <p>Apps pequenos, calmos e que cabem no bolso.</p>
-  </header>
+  <svg viewBox="0 0 400 400" aria-hidden="true">
+    <defs>
+      <radialGradient id="nucleo" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#fff3c4"/>
+        <stop offset="0.45" stop-color="#ff9a62"/>
+        <stop offset="1" stop-color="#d6337c"/>
+      </radialGradient>
+      <radialGradient id="brilho">
+        <stop offset="0.3" stop-color="#ff7a7a" stop-opacity="0.55"/>
+        <stop offset="1" stop-color="#ff7a7a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
 
-  <main>
-    <h2>Quem somos</h2>
-    <p>Um estúdio independente de uma pessoa (e uma capivara imaginária) que faz aplicativos para Android.</p>
+    <g fill="#fff">
+      <circle cx="40" cy="60" r="1.5"/><circle cx="350" cy="40" r="2"/><circle cx="370" cy="300" r="1.5"/>
+      <circle cx="60" cy="340" r="2"/><circle cx="200" cy="18" r="1"/><circle cx="20" cy="210" r="1"/>
+    </g>
 
-    <h2>Nossas regras</h2>
-    <ul>
-      <li><strong>Sem pressa.</strong> A capivara não lança nada correndo.</li>
-      <li><strong>Sem complicação.</strong> Se precisa de manual, a gente simplifica.</li>
-      <li><strong>Sem barulho.</strong> Um app deve resolver e sair da frente.</li>
-    </ul>
+    <circle cx="200" cy="200" r="100" fill="url(#brilho)"/>
+    <circle cx="200" cy="200" r="54" fill="url(#nucleo)"/>
 
-    <h2>Aplicativos</h2>
-    <p>Os primeiros ainda estão no forno. Volte em breve.</p>
-  </main>
+    <g fill="none" stroke="#fff" stroke-opacity="0.18">
+      <circle cx="200" cy="200" r="90"/>
+      <circle cx="200" cy="200" r="132"/>
+      <circle cx="200" cy="200" r="175"/>
+    </g>
 
-  <footer>
-    <p>Estúdio Capivara de Bolso · página do desenvolvedor</p>
-  </footer>
+    <g class="giro a"><rect x="277" y="187" width="26" height="26" rx="8" fill="#5ce1e6"/></g>
+    <g class="giro b"><rect x="51" y="183" width="34" height="34" rx="10" fill="#8c7bff"/></g>
+    <g class="giro c"><rect x="178" y="353" width="44" height="44" rx="13" fill="#7ee08a"/></g>
+  </svg>
+
+  <div>
+    <h1>ÓRBITA</h1>
+    <p>apps em breve</p>
+  </div>
 </body>
 </html>
